@@ -1,7 +1,13 @@
 ## What is LTest
-LTest (short for LambdaTest) is a C++ 11 test library based on lambdas.
+LTest (short for LambdaTest) is a C++ 11 test library based on [lambdas](http://en.cppreference.com/w/cpp/language/lambda). 
 
+Because the usage of lambdas, the library was **designed for** compilers supporting the **C++ 11** standard or higher. 
+LTest does **not make use of any macro constructs** for the tests. 
+Therefore you write **plain C++** test code without any macro magic. 
+LTests supports **programmatic access** to the test results and **many output formats** (e.g. the xunit xml output for eclipse or jenkins CI servers).
+ 
 ## Simple Example
+In the following example you can checkout the syntax of LTest:
 
 ```cpp
 #include "LTest.h"
