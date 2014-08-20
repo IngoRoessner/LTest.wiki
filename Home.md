@@ -85,6 +85,22 @@ Sometimes you want to check in a test case more than one boolean or you want to 
 * ExpectException(string expectedWhat, function<void()> func, string message)
 
 As you can see, there is a Assertion to expect a exception. These Assertion/Template gets the exception type as template type parameter. If the expected exception has a public "string what()" (or inherits from std::exception) you can also check the exception message (the second ExpectException assertion). If a assertion fails, it throws a FalseAssert exception which will be catched by LTest, so that the test case will be evaluated as failed.
+```cpp
+LTest::addTest("LTAssert", [](){
+    LTAssert::True(false, "my message");
+    LTAssert::False(false);
+    LTAssert::Equal(1, 1)
+    LTAssert::ExpectException<std::exception>([](){
+        throw std::exception();
+    }, "my message");
+    LTAssert::ExpectException<int>([](){
+        throw 3;
+    });
+    LTAssert::ExpectException<std::logic_error>("logic_error message", [](){
+        throw std::logic_error("logic_error message");
+    });
+});
+```
 ### Arguments
 ### ManagedFixture
 ### Ignore
