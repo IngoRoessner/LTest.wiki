@@ -89,13 +89,16 @@ As you can see, there is a Assertion to expect a exception. These Assertion/Temp
 LTest::addTest("LTAssert", [](){
     LTAssert::True(false, "my message");
     LTAssert::False(false);
-    LTAssert::Equal(1, 1)
+    LTAssert::Equal(1, 1);
+
     LTAssert::ExpectException<std::exception>([](){
         throw std::exception();
     }, "my message");
+
     LTAssert::ExpectException<int>([](){
         throw 3;
     });
+
     LTAssert::ExpectException<std::logic_error>("logic_error message", [](){
         throw std::logic_error("logic_error message");
     });
