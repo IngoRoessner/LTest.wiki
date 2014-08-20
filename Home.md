@@ -63,7 +63,9 @@ Finally, in a thrid function you can call LTest::arguments(argument).expect(expe
 ## TestCase
 ### Simple Boolean Lambda
 ### LTAssert
-### fixture
+### Arguments
+### ManagedFixture
+### Ignrore
 
 ## TestSuite
 
