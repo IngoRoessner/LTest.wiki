@@ -62,7 +62,7 @@ Finally, in a third function you can call LTest::arguments(argument).expect(expe
 
 ## TestCase
 ### Simple Boolean Lambda
-As implied before, you can describe a test with a Lambda whose boolean return will be evaluated as the test result. If the lambda has a void return it will be evaluated as boolean true return. Such void lambdas are useful for tests with LTAssert or if you simple want to show that the test case runs without exceptions. If their is a exception (except the LTestMisuse and the FalseAssert exception) thrown within the lambda, the test will be marked as Aborted. following, some valid test cases.
+As implied before, you can describe a test with a Lambda whose boolean return will be evaluated as the test result. If the lambda has a void return it will be evaluated as boolean true return. Such void lambdas are useful for tests with LTAssert or if you simple want to show that the test case runs without exceptions. If their is a exception (except the LTestMisuse and the FalseAssert exception) thrown within the lambda, the test will be marked as aborted. Following, some valid test cases.
 ```cpp
 LTest::addTest("boolean", [](){
     return true;
@@ -75,6 +75,16 @@ LTest::addTest("exception", [](){
 });
 ```
 ### LTAssert
+Sometimes you want to check in a test case more than one boolean or you want to add a message to a failure. For this case we have implemented some assertions for you. They are defined in the LTestAssert.h file under the namespace LTAssert. T1 and T2 are template type parameters and standing for the types of a and b. The message string is a optional parameter.
+
+* Equal(T1 a, T2 b, string message)
+* NotEqual(T1 a, T2 b, string message)
+* True(T1 a, string message)
+* False(T1 a, string message)
+* ExpectException(function<void()> func, string message)
+* ExpectException(string expectedWhat, function<void()> func, string message)
+
+As you can see, there is a Assertion to expect a exception. These Assertion/Template gets the exception type as template type parameter. If the expected exception has a public "string what()" (or inherits from std::exception) you can also check the exception message (the second ExpectException assertion). If a assertion fails, it throws a FalseAssert exception which will be catched by LTest, so that the test case will be evaluated as failed.
 ### Arguments
 ### ManagedFixture
 ### Ignore
@@ -88,5 +98,4 @@ LTest::addTest("exception", [](){
 ### ResultObject
 ### Result printing
 ### Muting Streams
-
 
