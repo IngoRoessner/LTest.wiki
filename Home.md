@@ -56,16 +56,29 @@ If the function has an boolean return type, it is assumed that a return value of
 
 Lets have an closer look on the test functions.
 In "test 1" we can see an classic boolean function test, which will be successful, when the return value of the lambda function is true.
-In the "test 2" there is a void function test which makes use of assertations, which you may already familiar with by using other test frameworks.
+In the "test 2" there is a void function test which makes use of assertions, which you may already familiar with by using other test frameworks.
 The syntax of "test 3" is a bit more different. You can add a function to test (with totally different return values then void or boolean) also with parameters.
-Finally, in a thrid function you can call LTest::arguments(argument).expect(expectedValue) which will call the function to test with the arguments specified in arguments() and the expected output which is declared by the expect() function. The expect() function can be replaced by the validate() function whitch validates the result with a lambda. More about TestCase definitions can be found at the TestCase section.
+Finally, in a third function you can call LTest::arguments(argument).expect(expectedValue) which will call the function to test with the arguments specified in arguments() and the expected output which is declared by the expect() function. The expect() function can be replaced by the validate() function which validates the result with a lambda. More about TestCase definitions can be found at the TestCase section.
 
 ## TestCase
 ### Simple Boolean Lambda
+As implied before, you can describe a test with a Lambda whose boolean return will be evaluated as the test result. If the lambda has a void return it will be evaluated as boolean true return. Such void lambdas are useful for tests with LTAssert or if you simple want to show that the test case runs without exceptions. If their is a exception (except the LTestMisuse and the FalseAssert exception) thrown within the lambda, the test will be marked as Aborted. following, some valid test cases.
+```cpp
+LTest::addTest("boolean", [](){
+    return true;
+});
+
+LTest::addTest("void", [](){});
+
+LTest::addTest("exception", [](){
+    throw exception();
+});
+```
 ### LTAssert
 ### Arguments
 ### ManagedFixture
-### Ignrore
+### Ignore
+### LTestMisuse 
 
 ## TestSuite
 
