@@ -1,0 +1,1 @@
+[Presentation 21.08.2014](http://ingoroessner.github.io/LTest/doc/ltest_21_08_2014_ger.pptx)
