@@ -107,7 +107,7 @@ LTest::addTest("LTAssert", [](){
 ### ParameterTest
 In some cases you want to try a test with various arguments (for example by branch coverage testing). For this we provide the ParameterTest. We call the first lambda test-function and the second parameter-function. As you can see, the parameter-function has a parameter, which is in this case called _test_. The type of _test_ is a instantiation of the ParameterTest template. The first template parameter represents the return type of the test-function and the other parameters the arguments of the test-function. ParameterTest is a variadic template, so that any number of arguments can be used. 
 
-For example if the test-function the signature ```void foo(int, char, bool)``` have, the parameter-test function parameter have to be from the type ``` ParameterTest<void, int, char, bool> ```
+For example if the test-function have the signature ```void foo(int, char, bool)``` , the parameter-test function parameter have to be from the type ``` ParameterTest<void, int, char, bool> ```
 
 ```cpp
 LTest::addTest("paramtest", [](int i){
@@ -120,7 +120,7 @@ LTest::addTest("paramtest", [](int i){
     test.with(3).expect(4);
 });
 ```
-
+If you have access to C++14 features you can replace the complicated ParameterTest type with auto.
 ```cpp
 LTest::addTest("paramtest with generic lambda", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
