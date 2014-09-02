@@ -186,6 +186,65 @@ What you must consider is that the parameter types and the result type of the te
 
 ### ManagedFixture
 Often you want to run before or after each test (of a set of tests) a function. Most times you need this to set a shared fixture back to a valid state. In the most frameworks (where the test-cases are wrapt in a class which represents the testsuite) you can simply define a before or after function to do that. They are able to do that because in their frameworks each test-case has exactly one test-suite. But our test-suite approach is an other so that a test case does not have to be in a test-suite or can be in many test-suites (for more details look at the TestSuite chapter). So we can't use the same approach like CppUnit and need another one. Like we said before, the main reason to use a before or after function is to reset a shared fixture, thats where we start. 
+
+```cpp
+auto ints = manageFixture<vector<int>>()
+            .before([](vector<int>& intVector){intVector = {1,2,3,4,5,6};});
+
+TestSuite suite = {
+    LTest::addTest("manageFixture 1", [](int index){
+        return ints().at(index);
+    }, [](auto test){
+        test.with(0).expect(1);
+        test.with(1).expect(2);
+        test.with(2).expect(3);
+        test.with(3).expect(4);
+        test.with(4).expect(5);
+        test.with(5).expect(6);
+        ints() = {9,8,7};
+        test.with(0).expect(9);
+        test.with(1).expect(8);
+        test.with(2).expect(7);
+    }),
+
+    LTest::addTest("manageFixture 2", [](int index){
+        return ints().at(index);
+    }, [](auto test){
+        test.with(0).expect(1);
+        test.with(1).expect(2);
+        test.with(2).expect(3);
+        test.with(3).expect(4);
+        test.with(4).expect(5);
+        test.with(5).expect(6);
+        ints() = {9,8,7};
+        test.with(0).expect(9);
+        test.with(1).expect(8);
+        test.with(2).expect(7);
+    }),
+};
+```
+
+```cpp
+auto ints = manageFixture<vector<int>>({1,2,3,4,5,6})
+            .after([](vector<int>& vi){vi = {1,2,3,4,5,6};});
+```
+
+```cpp
+auto out = manageFixture<ostream&>(cout)
+    .before([](ostream& outStream){outStream<<"before test"<<endl;})
+    .after([](ostream& outStream){outStream<<"after test"<<endl;});
+```
+
+```cpp
+auto counter = manageFixture(0)
+    .before([](int& count){
+        count++;
+    })
+    .after([](int& count){
+        LTAssert::True(count < 6, "runs to often");
+    });
+```
+
 ### Ignore
 ### LTestMisuse 
 
