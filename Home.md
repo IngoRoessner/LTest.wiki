@@ -32,11 +32,11 @@ TestSuite myFirstTestsuite = {
     LTest::addTest("test 3: fixtures", [](int i){
         int numbers[] = {1,2,3,4,5,6,7,8,9,0};
         return numbers[i];
-    },[](){
-        LTest::arguments(0).expect(1);
-        LTest::arguments(1).expect(2);
-        LTest::arguments(2).expect(3);
-        LTest::arguments(3).expect(4);
+    },[](auto test){
+        test.with(0).expect(1);
+        test.with(1).expect(2);
+        test.with(2).expect(3);
+        test.with(3).expect(4);
     })
 };
 
@@ -58,7 +58,7 @@ Lets have an closer look on the test functions.
 In "test 1" we can see an classic boolean function test, which will be successful, when the return value of the lambda function is true.
 In the "test 2" there is a void function test which makes use of assertions, which you may already familiar with by using other test frameworks.
 The syntax of "test 3" is a bit more different. You can add a function to test (with totally different return values then void or boolean) also with parameters.
-Finally, in a third function you can call LTest::arguments(argument).expect(expectedValue) which will call the function to test with the arguments specified in arguments() and the expected output which is declared by the expect() function. The expect() function can be replaced by the validate() function which validates the result with a lambda. More about TestCase definitions can be found at the TestCase section.
+Finally, in a third function you can call test.with(argument).expect(expectedValue) which will call the function to test with the arguments specified in arguments() and the expected output which is declared by the expect() function. The expect() function can be replaced by the validate() function which validates the result with a lambda. The object which is in this case called "test" is defined by the argument of the second Lambda. In this case we use auto from the C++14 (or C++1y) generic lambda, but you can auso use the ParameterTest<> template as type. More about TestCase definitions and ParameterTest can be found at the TestCase section.
 
 ## TestCase
 ### Simple Boolean Lambda
