@@ -182,7 +182,10 @@ LTest::addTest("expect assert", [](int i){
 });
 ```
 
+What you must consider is that the parameter types and the result type of the test-function should be public copy and constructable!
+
 ### ManagedFixture
+Often you want to run before or after each test (of a set of tests) a function. Most times you need this to set a shared fixture back to a valid state. In the most frameworks (where the test-cases are wrapt in a class which represents the testsuite) you can simply define a before or after function to do that. They are able to do that because in their frameworks each test-case has exactly one test-suite. But our test-suite approach is an other so that a test case does not have to be in a test-suite or can be in many test-suites (for more details look at the TestSuite chapter). So we can't use the same approach like CppUnit and need another one. Like we said before, the main reason to use a before or after function is to reset a shared fixture, thats where we start. 
 ### Ignore
 ### LTestMisuse 
 
