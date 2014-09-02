@@ -104,7 +104,59 @@ LTest::addTest("LTAssert", [](){
     });
 });
 ```
-### Arguments
+### ParameterTest
+In some cases you want to try a test with various arguments (for example by branch coverage testing). For this we provide the ParameterTest. 
+
+```cpp
+#include "LTest.h"
+
+using namespace std;
+
+TestSuite paramTests= {
+    LTest::addTest("paramtest", [](int i){
+        int numbers[] = {1,2,3,4,5,6,7,8,9,0};
+        return numbers[i];
+    },[](ParameterTest<int, int> test){
+        test.with(0).expect(1);
+        test.with(1).expect(2);
+        test.with(2).expect(3);
+        test.with(3).expect(4);
+    }),
+
+    LTest::addTest("paramtest with generic lambda", [](int i){
+        int numbers[] = {1,2,3,4,5,6,7,8,9,0};
+        return numbers[i];
+    },[](auto test){
+        test.with(0).expect(1);
+        test.with(1).expect(2);
+        test.with(2).expect(3);
+        test.with(3).expect(4);
+    }),
+
+    LTest::addTest("paramtest with validating expect", [](int i){
+        int numbers[] = {1,2,3,4,5,6,7,8,9,0};
+        return numbers[i];
+    },[](auto test){
+        test.with(0).expect([](int i){return i%2 != 0;});
+        test.with(2).expect([](int i){return i%2 != 0;});
+        test.with(4).expect([](int i){return i%2 != 0;});
+        test.with(6).expect([](int i){return i%2 != 0;});
+    }),
+
+    LTest::addTest("validate with void return and assertion", [](int i){
+        int numbers[] = {1,2,3,4,5,6,7,8,9,0};
+        return numbers[i];
+    },[](auto test){
+        test.with(0).expect([](int i){LTAssert::True(i%2 != 0);});
+        test.with(2).expect([](int i){LTAssert::True(i%2 != 0);});
+        test.with(4).expect([](int i){LTAssert::True(i%2 != 0);});
+        test.with(6).expect([](int i){LTAssert::True(i%2 != 0);});
+    }),
+};
+
+```
+
+
 ### ManagedFixture
 ### Ignore
 ### LTestMisuse 
