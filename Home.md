@@ -119,6 +119,10 @@ LTest::addTest("paramtest", [](int i){
 });
 ```
 If you have access to C++14 features you can replace the complicated ParameterTest type with auto.
+
+over the _test_ parameter you can specify the parameters which should be given to the test-function. This can be done with the with() function. with() expect the same parameters as the test-function. If the test-function is not a void function with() returns a instance of ResultWrapper which allows to check the result over the expect() function or get the result with getResult(). 
+
+With expect() you can either check with a simple parameter ...
 ```cpp
 LTest::addTest("paramtest with generic lambda", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
@@ -130,7 +134,7 @@ LTest::addTest("paramtest with generic lambda", [](int i){
     test.with(3).expect(4);
 });
 ```
-
+... or with a validating lambda. 
 ```cpp
 LTest::addTest("paramtest with validating expect", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
@@ -142,7 +146,7 @@ LTest::addTest("paramtest with validating expect", [](int i){
     test.with(6).expect([](int i){return i%2 != 0;});
 });
 ```
-
+The validation lambda should either return bool or void. The void lambda will ever be evaluated as if it returns true. But you can also use asserts in validation lambdas. 
 ```cpp
 LTest::addTest("validate with void return and assertion", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
@@ -154,7 +158,7 @@ LTest::addTest("validate with void return and assertion", [](int i){
     test.with(6).expect([](int i){LTAssert::True(i%2 != 0);});
 });
 ```
-
+Of course you can use the asserts also in the test-function...
 ```cpp
 LTest::addTest("void parametertest with assert", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
@@ -166,7 +170,7 @@ LTest::addTest("void parametertest with assert", [](int i){
     test.with(6);
 });
 ```
-
+and in the parameter-function. In the following example we check, that the test-function should fail with the parameter 1.
 ```cpp
 LTest::addTest("expect assert", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
