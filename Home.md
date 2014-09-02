@@ -155,6 +155,18 @@ LTest::addTest("validate with void return and assertion", [](int i){
 });
 ```
 
+```cpp
+LTest::addTest("void parametertest with assert", [](int i){
+    int numbers[] = {1,2,3,4,5,6,7,8,9,0};
+    LTAssert::True(numbers[i]%2 != 0);
+},[](auto test){
+    test.with(0);
+    test.with(2);
+    test.with(4);
+    test.with(6);
+});
+```
+
 ### ManagedFixture
 ### Ignore
 ### LTestMisuse 
