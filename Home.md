@@ -167,6 +167,17 @@ LTest::addTest("void parametertest with assert", [](int i){
 });
 ```
 
+```cpp
+LTest::addTest("expect assert", [](int i){
+    int numbers[] = {1,2,3,4,5,6,7,8,9,0};
+    LTAssert::True(numbers[i]%2 != 0, "aa");
+},[](auto test){
+    LTAssert::ExpectException<LTAssert::FalseAssert>("Fixture 1: aa", [&]{
+        test.with(1);
+    }, "number[1] sould be even");
+});
+```
+
 ### ManagedFixture
 ### Ignore
 ### LTestMisuse 
