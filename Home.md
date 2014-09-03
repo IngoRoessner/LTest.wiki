@@ -270,7 +270,7 @@ TestSuite suite = {
     LTest::addTest("will be executed", [](){})
 };
 ```   
-The second way is to explicitly say by name which test or set of tests should be ignored. You can ignore a single test, a list of tests or a complete suite. Actually the list of test names is also a TestSuite (or better the TestSuite is a list of strings) but more about that in the TestSuite chapter. The technical detail which is for you important is that ignore() and ignoreNext() have to return a string. This string is for all ignores the same. You mustn use this string for any testname. You can get the string with LTest::getIgnoreLable(). In the current implementation the string is "___LTEST::IGNORE___"
+The second way is to explicitly say by name which test or set of tests should be ignored. You can ignore a single test, a list of tests or a complete suite. Actually the list of test names is also a TestSuite (or better the TestSuite is a list of strings) but more about that in the TestSuite chapter. The technical detail which is for you important is that ignore() and ignoreNext() have to return a string. This string is for all ignores the same. You mustn use this string for any testname. You can get the string with LTest::getIgnoreLable(). In the current implementation the string is `"___LTEST::IGNORE___"`
 
 ```cpp
 TestSuite suite1 = {
