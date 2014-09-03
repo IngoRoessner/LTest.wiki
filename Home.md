@@ -227,16 +227,14 @@ TestSuite suite = {
 };
 ```
 
+You have seen, that manageFixture can be called without parameter (no initial value for the fixture). But you can also give a initial value.
+
 ```cpp
 auto ints = manageFixture<vector<int>>({1,2,3,4,5,6})
             .after([](vector<int>& vi){vi = {1,2,3,4,5,6};});
 ```
 
-```cpp
-auto out = manageFixture<ostream&>(cout)
-    .before([](ostream& outStream){outStream<<"before test"<<endl;})
-    .after([](ostream& outStream){outStream<<"after test"<<endl;});
-```
+Most times you don't need to declare the template parameter of manageFixture(), if you don't need a implicit type conversion.
 
 ```cpp
 auto counter = manageFixture(0)
@@ -246,6 +244,14 @@ auto counter = manageFixture(0)
     .after([](int& count){
         LTAssert::True(count < 6, "runs to often");
     });
+```
+
+But sometimes you do need to explicitly declare the template parameter, even if you don't need a conversion. For example if you want to use a non reference variable as parameter, its type is not public constructible or copyable. So you can handle this variable only as reference although it isn't one. Cout is a nice example for such a variable.   
+
+```cpp
+auto out = manageFixture<ostream&>(cout)
+    .before([](ostream& outStream){outStream<<"before test"<<endl;})
+    .after([](ostream& outStream){outStream<<"after test"<<endl;});
 ```
 
 ### Ignore
