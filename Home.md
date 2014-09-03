@@ -258,22 +258,18 @@ auto out = manageFixture<ostream&>(cout)
 
 Sometimes you don't want to run a test, maybe it would need to much time or the test isnt finished. For this cases you can ignore a test or a set of tests.
 
+
 ```cpp
 TestSuite suite = {
     LTest::ignoreNext(),
-    LTest::addTest("test1", [](){}),
+    LTest::addTest("ignored1", [](){}),
 
     LTest::ignoreNext(2),
-    LTest::addTest("test2", [](){}),
-    LTest::addTest("test3", [](){}),
+    LTest::addTest("ignored2", [](){}),
+    LTest::addTest("ignored3", [](){}),
 
-    LTest::addTest("test4", [](){})
+    LTest::addTest("will be executed", [](){})
 };
-
-int main(){
-    LTest::ignore("test4");
-    LTest::run();
-}
 ```   
 
 ```cpp
@@ -293,8 +289,9 @@ TestSuite suite3 = {
 };
 
 int main(){
-    LTest::ignore(suite1);
-    LTest::ignore(TestSuite{"test3", "test6"});
+    LTest::ignore("test1");
+    LTest::ignore({"test2", "test3"});
+    LTest::ignore(suite3);
     LTest::run();
 }
 ```   
