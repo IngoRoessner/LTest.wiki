@@ -256,8 +256,7 @@ auto out = manageFixture<ostream&>(cout)
 
 ### Ignore
 
-Sometimes you don't want to run a test, maybe it would need to much time or the test isnt finished. For this cases you can ignore a test or a set of tests.
-
+Sometimes you don't want to run a test, maybe it would need to much time or the test isnt finished. For this cases you can ignore a test or a set of tests. We implemented two ways to do so. First you can ignore directly before the declaration of the test with ignoreNext(). This function lets the next test be skipped. IgnoreNext can get a integer as parameter, which tells how many of the following tests should be ignored.
 
 ```cpp
 TestSuite suite = {
@@ -271,6 +270,7 @@ TestSuite suite = {
     LTest::addTest("will be executed", [](){})
 };
 ```   
+The second way is to explicitly say by name which test or set of tests should be ignored. You can ignore a single test, a list of tests or a complete suite. Actually the list of test names is also a TestSuite (or better the TestSuite is a list of strings) but more about that in the TestSuite chapter. The technical detail which is for you important is that ignore() and ignoreNext() have to return a string. This string is for all ignores the same. You mustn use this string for any testname. You can get the string with LTest::getIgnoreLable(). In the current implementation the string is "___LTEST::IGNORE___"
 
 ```cpp
 TestSuite suite1 = {
