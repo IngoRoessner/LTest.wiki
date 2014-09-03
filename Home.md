@@ -297,7 +297,7 @@ int main(){
 ```   
 
 ### LTestMisuse 
-
+It may happen that you make a mistake by the using of LTest. For example if you use a testname more than once. If that happens we throw a exception of the type LTestMisuse. This class inherits from logic_error. LTestMisuse is the only exception which could okkur within a test and wouldn't be catched by the framework.
 ## TestSuite
 
 ## Run Test
