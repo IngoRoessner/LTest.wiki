@@ -10,7 +10,7 @@
 * [TestSuite](#testsuite)
 * [Run Test](#run-test)
 * [Test Output](#test-output)
-    * [ResultObject](#resultobject)
+    * [TestResultSet](#testresultset)
     * [Result printing](#result-printing)
     * [Muting Streams](#muting-streams)
 * [Doxygen](https://ingoroessner.github.io/LTest/doxygen/annotated.html)
