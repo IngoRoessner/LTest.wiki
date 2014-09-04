@@ -333,6 +333,18 @@ int main(){
 ```
 
 ## Run Test
+To execute your tests you simply have to call LTest::run() or LTest::runTests(). The difference between these two functions is that run() also generates the output and clears the result set, while runTests() only executes the test-cases and collects the results. So you could call runTests() in a loop and print the output later. Both functions returns a instance of TestResultSet (more about this in chapter ResultObject). Like said in previous chapters, you can use these functions for all tests, one specific test or a set of tests. when you run more than one test (test-suite) you can also add a boolean which says whether or not LTest should force the execution of the tests, which means that ignored tests should also be executed. Optional you can define the stream and the format for the result output in LTest::run(). More about the printing and output in the chapter Result printing. The following code shows the current interface for run() and runTests().
+
+```cpp
+static TestResultSet run(ostream& os = cout, Format format = Format::Text);
+static TestResultSet run(string test, ostream& os = cout, Format format = Format::Text);
+static TestResultSet run(TestSuite testsuite, bool force = false, ostream& os = cout, Format format = Format::Text);
+static TestResultSet run(initializer_list<string> testsuite, bool force = false, ostream& os = cout, Format format = Format::Text);
+static TestResultSet runTests();
+static TestResultSet runTest(const string test);
+static TestResultSet runTests(const TestSuite testsuite, bool force = false);
+static TestResultSet runTests(const initializer_list<string> testsuite, bool force = false);
+```
 
 ## Test Output
 ### ResultObject
