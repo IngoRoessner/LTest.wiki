@@ -298,7 +298,39 @@ int main(){
 
 ### LTestMisuse 
 It may happen that you make a mistake by the using of LTest. For example if you use a testname more than once. If that happens we throw a exception of the type LTestMisuse. This class inherits from logic_error. LTestMisuse is the only exception which could okkur within a test and wouldn't be catched by the framework.
+
 ## TestSuite
+Like said before TestSuites are actually lists of strings or more specific a test suite is a list of test names. Their entries could be given by the result (and first parameter) of LTest::addTest(). The test-suite isn't needed to find executable tests. Our tests could be declared without a testsuite.
+
+```cpp
+auto test1 = LTest::addTest("test name 1", [](){});
+string test2 = LTest::addTest("test name 2", [](){});
+
+int main(){
+    LTest::addTest("test name 3", [](){});
+    LTest::run();
+    return 0;
+}
+``` 
+
+For us a suite is a way to simplify the declaration of multiple tests outside of a function and to group tests to work with them. So our test-suites could be created without creating new test-cases.
+
+```cpp
+TestSuite suite = {"test1", "test2", "test3"};
+```
+These suites could be used to ignore or run a group of tests. A test dosnt know about a the test-suites and could be part of many suites.
+
+```cpp
+TestSuite suite = {"test1", "test2", "test3"};
+
+int main(){
+    LTest::ignore(suite);
+    LTest::ignore({"test1", "test2"});
+    LTest::run(suite);
+    LTest::run({"test1", "test2"});
+    return 0;
+}
+```
 
 ## Run Test
 
