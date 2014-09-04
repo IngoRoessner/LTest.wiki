@@ -347,6 +347,8 @@ static TestResultSet runTests(const initializer_list<string> testsuite, bool for
 ```
 
 ## Test Output
-### ResultObject
+### TestResultSet
+If you call run(), runTests() or getResultSet() you get the current TestResultSet (the result set of LTest can be reseted by calling clearResultSet()).
+
 ### Result printing
 ### Muting Streams
