@@ -418,9 +418,9 @@ In addition TestResultFailed and TestResultAborted provides string getMessage().
 Currently we provide two formats for your test result output. First a text table which is a simple human readable format. Second a XML format (xunit) which can be readed by eclipse and jenkins. 
 
 | format parameter | formating class | description | 
-| -- | -- | -- |
-|Format::Text|TextOutput| prints a human readable text table |
-|Format::Xml|XmlOutput| prints a xml readable for eclipse and jenkins |
+| ---------------- | --------------- | ----------- |
+|Format::Text      |TextOutput       | prints a human readable text table |
+|Format::Xml       |XmlOutput        | prints a xml readable for eclipse and jenkins |
 
 The output itself can created in two ways. 
 By using the LTest::run() method to execute your tests. this method will by default print your test-results as with Format::Text to cout. But you can change this default behavior by adding parameters.
