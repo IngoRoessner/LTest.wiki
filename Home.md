@@ -348,7 +348,41 @@ static TestResultSet runTests(const initializer_list<string> testsuite, bool for
 
 ## Test Output
 ### TestResultSet
-If you call run(), runTests() or getResultSet() you get the current TestResultSet (the result set of LTest can be reseted by calling clearResultSet()).
+If you call run(), runTests() or getResultSet() you get the current TestResultSet (the result set of LTest can be reseted by calling clearResultSet()). TestResultSet is a other name for ResultSet<TestResult>. The ResultSet template inherits from list<shared_ptr<ResultType>> and can be instantiated for the ResultTypes which are:
 
+* TestResultIgnored
+* TestResultOK
+* TestResultFailed
+* TestResultAborted
+
+and for their base class TestResult. Each result-type represents a possible outcome of a test. More about the result object in the chapter TestResult. Each template instance of ResultSet can be converted to a other template instance of ResultSet. This can happen implicite by the type conversion constructor or by calling one of the following functions:
+
+* getIgnores()
+* getOK()
+* getFails()
+* getAborts()
+
+Each conversion will automatically filter the original list, so that the result list is valid. For example, if you assign a ResultSet<TestResult> to a ResultSet<TestResultIgnored> you will get only a list (ResultSet) of TestResultIgnored. Or if you assign a ResultSet<TestResultIgnored> with 12 entries to a ResultSet<TestResultOK> you get a list with zero entries, because the conversion will filter entries which are not TestResultOK. But if you assign any ResultSet to ResultSet<TestResult> (TestResultSet) the whole list will remain because each ResultType is a TestResult. Additional to the conversion filter you can use getSubSet(function<bool(shared_ptr<ResultType>)> pred) to filter the ResultSet. This function dont change the ResultSet type. So if you call getSubSet() on ResultSet<TestResultOK> you will get a ResultSet<TestResultOK>. The parameter of the predicate for getSubSet() is a shared pointer of the ResultType which specialize ResultSet. For Example if you call getSubSet() on ResultSet<TestResultOK> the predicate parameter should be shared_ptr<TestResultOK>.
+
+```cpp
+    TestResultSet result = LTest::run();
+    ResultSet<TestResultFailed> failedTests(result);
+    auto okTests = result.getOK();
+    int i = 0;
+    auto odd = result.getSubSet([&](shared_ptr<TestResult> element){return ++i%2 == 0;});
+    auto oddFails = failedTests.getSubSet([&](shared_ptr<TestResultFailed> element){return ++i%2 == 0;});
+    cout<<"###########Failed##################"<<endl;
+    cout<<failedTests.out();
+    cout<<"###########OK##################"<<endl;
+    cout<<okTests.out();
+    cout<<"###########odd##################"<<endl;
+    cout<<odd.out();
+    cout<<"############oddFails#################"<<endl;
+    cout<<oddFails.out();
+```
+
+You can access the elements of ResultSet in the same way as you can access elements in a std::list<>. The elements are shared_ptr<> of the result elements. You can dereference them like c-style pointer.
+
+### TestResult
 ### Result printing
 ### Muting Streams
