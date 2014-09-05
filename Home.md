@@ -58,7 +58,7 @@ Lets have an closer look on the test functions.
 In "test 1" we can see an classic boolean function test, which will be successful, when the return value of the lambda function is true.
 In the "test 2" there is a void function test which makes use of assertions, which you may already familiar with by using other test frameworks.
 The syntax of "test 3" is a bit more different. You can add a function to test (with totally different return values then void or boolean) also with parameters.
-Finally, in a third function you can call test.with(argument).expect(expectedValue) which will call the function to test with the arguments specified in arguments() and the expected output which is declared by the expect() function. The expect() function can be replaced by the validate() function which validates the result with a lambda. The object which is in this case called "test" is defined by the argument of the second Lambda. In this case we use auto from the C++14 (or C++1y) generic lambda, but you can auso use the ParameterTest<> template as type. More about TestCase definitions and ParameterTest can be found at the TestCase section.
+Finally, in a third function you can call test.with(argument).expect(expectedValue) which will call the function to test with the arguments specified in arguments() and the expected output which is declared by the expect() function. The expect() function can be replaced by the validate() function which validates the result with a lambda. The object which is in this case called "test" is defined by the argument of the second Lambda. In this case we use auto from the C++14 (or C++1y) generic lambda, but you can auso use the ```ParameterTest<>``` template as type. More about TestCase definitions and ParameterTest can be found at the TestCase section.
 
 ## TestCase
 ### Simple Boolean Lambda
@@ -77,12 +77,12 @@ LTest::addTest("exception", [](){
 ### LTAssert
 Sometimes you want to check in a test case more than one boolean or you want to add a message to a failure. For this case we have implemented some assertions for you. They are defined in the LTestAssert.h file under the namespace LTAssert. T1 and T2 are template type parameters and standing for the types of a and b. The message string is a optional parameter.
 
-* Equal(T1 a, T2 b, string message)
-* NotEqual(T1 a, T2 b, string message)
-* True(T1 a, string message)
-* False(T1 a, string message)
-* ExpectException(function<void()> func, string message)
-* ExpectException(string expectedWhat, function<void()> func, string message)
+* ```Equal(T1 a, T2 b, string message)```
+* ```NotEqual(T1 a, T2 b, string message)```
+* ```True(T1 a, string message)```
+* ```False(T1 a, string message)```
+* ```ExpectException(function<void()> func, string message)```
+* ```ExpectException(string expectedWhat, function<void()> func, string message)```
 
 As you can see, there is a Assertion to expect a exception. These Assertion/Template gets the exception type as template type parameter. If the expected exception has a public "string what()" (or inherits from std::exception) you can also check the exception message (the second ExpectException assertion). If a assertion fails, it throws a FalseAssert exception which will be catched by LTest, so that the test case will be evaluated as failed.
 ```cpp
@@ -348,7 +348,7 @@ static TestResultSet runTests(const initializer_list<string> testsuite, bool for
 
 ## Test Output
 ### TestResultSet
-If you call run(), runTests() or getResultSet() you get the current TestResultSet (the result set of LTest can be reseted by calling clearResultSet()). TestResultSet is a other name for ResultSet<TestResult>. The ResultSet template inherits from list<shared_ptr<ResultType>> and can be instantiated for the ResultTypes which are:
+If you call run(), runTests() or getResultSet() you get the current TestResultSet (the result set of LTest can be reseted by calling clearResultSet()). TestResultSet is a other name for ```ResultSet<TestResult>```. The ResultSet template inherits from ```std::list<shared_ptr<ResultType>>``` and can be instantiated for the ResultTypes which are:
 
 * TestResultIgnored
 * TestResultOK
@@ -362,7 +362,7 @@ and for their base class TestResult. Each result-type represents a possible outc
 * getFails()
 * getAborts()
 
-Each conversion will automatically filter the original list, so that the result list is valid. For example, if you assign a ResultSet<TestResult> to a ResultSet<TestResultIgnored> you will get only a list (ResultSet) of TestResultIgnored. Or if you assign a ResultSet<TestResultIgnored> with 12 entries to a ResultSet<TestResultOK> you get a list with zero entries, because the conversion will filter entries which are not TestResultOK. But if you assign any ResultSet to ResultSet<TestResult> (TestResultSet) the whole list will remain because each ResultType is a TestResult. Additional to the conversion filter you can use getSubSet(function<bool(shared_ptr<ResultType>)> pred) to filter the ResultSet. This function dont change the ResultSet type. So if you call getSubSet() on ResultSet<TestResultOK> you will get a ResultSet<TestResultOK>. The parameter of the predicate for getSubSet() is a shared pointer of the ResultType which specialize ResultSet. For Example if you call getSubSet() on ResultSet<TestResultOK> the predicate parameter should be shared_ptr<TestResultOK>.
+Each conversion will automatically filter the original list, so that the result list is valid. For example, if you assign a ```ResultSet<TestResult>``` to a ```ResultSet<TestResultIgnored>``` you will get only a list (ResultSet) of TestResultIgnored. Or if you assign a ```ResultSet<TestResultIgnored>``` with 12 entries to a ```ResultSet<TestResultOK>``` you get a list with zero entries, because the conversion will filter entries which are not TestResultOK. But if you assign any ResultSet to ```ResultSet<TestResult>``` (TestResultSet) the whole list will remain because each ResultType is a TestResult. Additional to the conversion filter you can use ```getSubSet(function<bool(shared_ptr<ResultType>)> pred)``` to filter the ResultSet. This function dont change the ResultSet type. So if you call getSubSet() on ```ResultSet<TestResultOK>``` you will get a ```ResultSet<TestResultOK>```. The parameter of the predicate for getSubSet() is a shared pointer of the ResultType which specialize ResultSet. For Example if you call getSubSet() on ```ResultSet<TestResultOK>``` the predicate parameter should be ```shared_ptr<TestResultOK>```.
 
 ```cpp
     TestResultSet result = LTest::run();
@@ -381,7 +381,7 @@ Each conversion will automatically filter the original list, so that the result 
     cout<<oddFails.out();
 ```
 
-You can access the elements of ResultSet in the same way as you can access elements in a std::list<>. The elements are shared_ptr<> of the result elements. You can dereference them like c-style pointer.
+You can access the elements of ResultSet in the same way as you can access elements in a ```std::list<>```. The elements are ```shared_ptr<>``` of the result elements. You can dereference them like c-style pointer.
 
 ### TestResult
 Like said before, you can access the test-results by iterating over a ResultSet.
@@ -401,13 +401,6 @@ To repeat here are the possible result types and their base class
 * TestResultAborted
 
 Each result provides the following functions:
-
-* TestState get_state()
-* double get_time_taken()
-* map<ostream*, string> get_output_mapping()
-* string get_system_out()
-* string get_system_err()
-* string get_testname()
 
 | Function           | Result                | Explanation  |
 | ------------------ |-----------------------| -------------|
