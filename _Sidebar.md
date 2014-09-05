@@ -11,6 +11,7 @@
 * [Run Test](#run-test)
 * [Test Output](#test-output)
     * [TestResultSet](#testresultset)
+    * [TestResult](#testresult)
     * [Result printing](#result-printing)
     * [Muting Streams](#muting-streams)
 * [Doxygen](https://ingoroessner.github.io/LTest/doxygen/annotated.html)
