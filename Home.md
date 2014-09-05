@@ -405,7 +405,7 @@ Each result provides the following functions:
 | Function           | Result                | Description |
 | ------------------ |-----------------------| -------------|
 | get_state          | ```TestState```             | returns the state of of the test. Could be one of TestState::OK, TestState::FAILED, TestState::ABORTED, TestState::IGNORED |
-| get_time_taken     | ```double```                | returns a double value, representing the time, needed to execute the test |
+| get_time_taken     | ```double```                | returns a double value, representing the test execution time in seconds |
 | get_output_mapping | ```map<ostream*, string>``` | returns a map of outputs captured by LTest::setVerboseMode(). more about that in the chapter Muting Streams    |
 | get_system_out     | ```std::string```           | returns the value of get_output_mapping() for &cout, or if the map hasn't a &cout as key it returns a empty string    |
 | get_system_err     | ```std::string```           | returns the value of get_output_mapping() for &cerr, or if the map hasn't a &cerr as key it returns a empty string    |
