@@ -384,5 +384,32 @@ Each conversion will automatically filter the original list, so that the result 
 You can access the elements of ResultSet in the same way as you can access elements in a std::list<>. The elements are shared_ptr<> of the result elements. You can dereference them like c-style pointer.
 
 ### TestResult
+Like said before, you can access the test-results by iterating over a ResultSet.
+```cpp
+auto resultset = LTest::run();
+for(auto ptr : resultset.getAborts()){
+    string name = ptr->get_testname();
+}
+```
+
+To repeat here are the possible result types and their base class
+
+* TestResult
+* TestResultIgnored
+* TestResultOK
+* TestResultFailed
+* TestResultAborted
+
+Each result provides the following functions:
+
+* TestState get_state()
+* double get_time_taken()
+* map<ostream*, string> get_output_mapping()
+* string get_system_out()
+* string get_system_err()
+* string get_testname()
+
+In addition TestResultFailed and TestResultAborted provides string getMessage(). 
+
 ### Result printing
 ### Muting Streams
