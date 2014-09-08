@@ -365,20 +365,35 @@ and for their base class TestResult. Each result-type represents a possible outc
 Each conversion will automatically filter the original list, so that the result list is valid. For example, if you assign a ```ResultSet<TestResult>``` to a ```ResultSet<TestResultIgnored>``` you will get only a list (ResultSet) of TestResultIgnored. Or if you assign a ```ResultSet<TestResultIgnored>``` with 12 entries to a ```ResultSet<TestResultOK>``` you get a list with zero entries, because the conversion will filter entries which are not TestResultOK. But if you assign any ResultSet to ```ResultSet<TestResult>``` (TestResultSet) the whole list will remain because each ResultType is a TestResult. Additional to the conversion filter you can use ```getSubSet(function<bool(shared_ptr<ResultType>)> pred)``` to filter the ResultSet. This function dont change the ResultSet type. So if you call getSubSet() on ```ResultSet<TestResultOK>``` you will get a ```ResultSet<TestResultOK>```. The parameter of the predicate for getSubSet() is a shared pointer of the ResultType which specialize ResultSet. For Example if you call getSubSet() on ```ResultSet<TestResultOK>``` the predicate parameter should be ```shared_ptr<TestResultOK>```.
 
 ```cpp
-    TestResultSet result = LTest::run();
+/**
+ * Example describing how to programmatically access the test results
+ * *** Important note: ***
+ * If you try to export your test results into another format instead (e.g. JSON, YAML),
+ * have a look at OutputFormat/OutputFormat.h, OutputFormatBase<ResultSetType> or the example XmlOutput.h.
+ */
+int main() {
+    TestResultSet result = LTest::run(); // lets run all our added tests and retrieve the TestResultSet (= Basically a list of TestResult objects)
+
+    // how to filter on test state
+    // you can use this type wrapping syntax to filter on Ok/Failed/Aborted/Ingnored tests (see TestResult with it's subtypes for details)
     ResultSet<TestResultFailed> failedTests(result);
-    auto okTests = result.getOK();
-    int i = 0;
-    auto odd = result.getSubSet([&](shared_ptr<TestResult> element){return ++i%2 == 0;});
-    auto oddFails = failedTests.getSubSet([&](shared_ptr<TestResultFailed> element){return ++i%2 == 0;});
-    cout<<"###########Failed##################"<<endl;
-    cout<<failedTests.out();
-    cout<<"###########OK##################"<<endl;
-    cout<<okTests.out();
-    cout<<"###########odd##################"<<endl;
-    cout<<odd.out();
-    cout<<"############oddFails#################"<<endl;
-    cout<<oddFails.out();
+
+    // or you can just use the predefined filter methods doing the same
+    auto failedTests2 = result.getFails();
+    LTAssert::Equal(failedTests,failedTests2);
+
+    // now lets observe how we can even select further on our TestResultSet
+
+    auto filterSlowTests = [&DELAY](shared_ptr<TestResult> currentTestResult) -> bool {
+        double executionTimeInSeconds = currentTestResult -> get_time_taken();
+        double executionTimeInMillSec = executionTimeInSeconds * 1000;
+        return  executionTimeInMillSec > DELAY;
+    };
+
+    TestResultSet slowTests = result.getSubSet(filterSlowTests); // retrieves all tests which took longer than DELAY seconds
+    std::cout << slowTests.out() << endl;   // output the slow tests
+    return 0;
+}
 ```
 
 You can access the elements of ResultSet in the same way as you can access elements in a ```std::list<>```. The elements are ```shared_ptr<>``` of the result elements. You can dereference them like c-style pointer.
@@ -443,3 +458,23 @@ cout << result.out();
 ```
 
 ### Muting Streams
+
+Finally, when writing test code, sometimes you may use simple output statements <code>(cout, cerr, clog)</code> to get a first impression of your code's output or as a simple debug technique.
+We anticipated that, knowing that sometimes you need capabilities to restrict or even mute the emitted std streams. We also needed to be able to intercept this output and maybe provide it for programmatic access or in different test output forms (e.g. xml). 
+So we created the method <code>LTest::setVerboseMode(stream, mode)</code> which lets you decide on which streams should be muted and which not. For instance, if you only want to see the <code>std::cout</code> output from failed tests but all output to <code>std::cerr</code> and nothing from <code>std::clog</code>, you can add the following statements before running your tests:
+```cpp
+LTest::setVerboseMode(cout, VerboseMode::FAIL);
+LTest::setVerboseMode(cerr, VerboseMode::EVERYTHING);
+LTest::setVerboseMode(clog, VerboseMode::NONE);
+```
+As a default, the following mute streams properties are used:
+
+| stream | mute mode | description | 
+| ------ | --------- | ----------- |
+|cout      |VerboseMode::Fail       | STDOUT of only failed tests will be printed out |
+|cerr      |VerboseMode::Fail       | STDERR of only failed tests will be printed out |
+|clog      |Not muted       | Can be used to print out even for infinite running tests |
+
+The last entry of the table means that clog is not intercepted by default of your framework. You can do this by adding a <code>setVerboseMode(clog, VERBOSE::<insert-your-verbosity-level-here>)</code>. But not intercepting it means, that you can use clog to print out things during the test, even if a test will be running in an infinte loop. **Using cout and cerr, you will not get any output in this case** because we intercept the output to provide it automatically. 
+
+Note: we will provide everything send to <code>std::cout</code> and <code>std::cerr</code> **regardless of the mute mode** for programmatic access (and therefore also in other output formats which embeds this kind of information, e.g. the xunit xml output). 
