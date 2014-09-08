@@ -77,11 +77,12 @@ LTest::addTest("exception", [](){
 ### LTAssert
 Sometimes you want to check in a test case more than one boolean or you want to add a message to a failure. For this case we have implemented some assertions for you. They are defined in the LTestAssert.h file under the namespace LTAssert. T1 and T2 are template type parameters and standing for the types of a and b. The message string is a optional parameter.
 
-* ```Equal(T1 a, T2 b, string message)```
-* ```NotEqual(T1 a, T2 b, string message)```
-* ```True(T1 a, string message)```
-* ```False(T1 a, string message)```
-* ```ExpectException(function<void()> func, string message)```
+* ```Equal(T1 a, T2 b, string message)```           // a and b must be equal
+* ```Equal(T1 a, T1 b, T1 delta, string message)``` // for floating point equality
+* ```NotEqual(T1 a, T2 b, string message)```        // a and b must not be equal
+* ```True(T1 a, string message)```                  // a must be true or convertable into a boolean
+* ```False(T1 a, string message)```                 // analogoues to True
+* ```ExpectException(function<void()> func, string message)``` // used to expect exceptions in a function
 * ```ExpectException(string expectedWhat, function<void()> func, string message)```
 
 As you can see, there is a Assertion to expect a exception. These Assertion/Template gets the exception type as template type parameter. If the expected exception has a public "string what()" (or inherits from std::exception) you can also check the exception message (the second ExpectException assertion). If a assertion fails, it throws a FalseAssert exception which will be catched by LTest, so that the test case will be evaluated as failed.
