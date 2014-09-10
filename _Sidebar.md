@@ -15,3 +15,4 @@
     * [Result printing](#result-printing)
     * [Muting Streams](#muting-streams)
 * [Doxygen](https://ingoroessner.github.io/LTest/doxygen/annotated.html)
+* [Downloads](https://github.com/IngoRoessner/LTest/wiki/Downloads)
