@@ -18,18 +18,18 @@ using namespace std;
 int numbers[] = {1,2,3,4,5,6,7,8,9,0};
 
 TestSuite myFirstTestsuite = {
-    ltest.addTest("test 1: simple boolean", [&](){
+    ltest().addTest("test 1: simple boolean", [&](){
         return numbers[0] == 1;
     }),
 
-    ltest.addTest("test 2: assertations", [&](){
+    ltest().addTest("test 2: assertations", [&](){
         LTAssert::Equal(numbers[0], 1);
         LTAssert::Equal(numbers[1], 2);
         LTAssert::Equal(numbers[2], 3);
         LTAssert::Equal(numbers[3], 4);
     }),
 
-    ltest.addTest("test 3: fixtures", [](int i){
+    ltest().addTest("test 3: fixtures", [](int i){
         int numbers[] = {1,2,3,4,5,6,7,8,9,0};
         return numbers[i];
     },[](auto test){
@@ -42,7 +42,7 @@ TestSuite myFirstTestsuite = {
 
 int main()
 {
-    ltest.run();
+    ltest().run();
     return 0;
 }
 ```
@@ -64,13 +64,13 @@ Finally, in a third function you can call test.with(argument).expect(expectedVal
 ### Simple Boolean Lambda
 As implied before, you can describe a test with a Lambda whose boolean return will be evaluated as the test result. If the lambda has a void return it will be evaluated as boolean true return. Such void lambdas are useful for tests with LTAssert or if you simple want to show that the test case runs without exceptions. If their is a exception (except the LTestMisuse and the FalseAssert exception) thrown within the lambda, the test will be marked as aborted. Following, some valid test cases.
 ```cpp
-ltest.addTest("boolean", [](){
+ltest().addTest("boolean", [](){
     return true;
 });
 
-ltest.addTest("void", [](){});
+ltest().addTest("void", [](){});
 
-ltest.addTest("exception", [](){
+ltest().addTest("exception", [](){
     throw exception();
 });
 ```
@@ -87,7 +87,7 @@ Sometimes you want to check in a test case more than one boolean or you want to 
 
 As you can see, there is a Assertion to expect a exception. These Assertion/Template gets the exception type as template type parameter. If the expected exception has a public "string what()" (or inherits from std::exception) you can also check the exception message (the second ExpectException assertion). If a assertion fails, it throws a FalseAssert exception which will be catched by LTest, so that the test case will be evaluated as failed.
 ```cpp
-ltest.addTest("LTAssert", [](){
+ltest().addTest("LTAssert", [](){
     LTAssert::True(false, "my message");
     LTAssert::False(false);
     LTAssert::Equal(1, 1);
@@ -109,7 +109,7 @@ ltest.addTest("LTAssert", [](){
 In some cases you want to try a test with various arguments (for example by branch coverage testing). For this we provide the ParameterTest. We call the first lambda test-function and the second parameter-function. As you can see, the parameter-function has a parameter, which is in this case called _test_. The type of _test_ is a instantiation of the ParameterTest template. The first template parameter represents the return type of the test-function and the other parameters the arguments of the test-function. ParameterTest is a variadic template, so that any number of arguments can be used. For example if the test-function have the signature ```void foo(int, char, bool)``` , the parameter-test function parameter have to be from the type ``` ParameterTest<void, int, char, bool> ```
 
 ```cpp
-ltest.addTest("paramtest", [](int i){
+ltest().addTest("paramtest", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
     return numbers[i];
 },[](ParameterTest<int, int> test){
@@ -125,7 +125,7 @@ over the _test_ parameter you can specify the parameters which should be given t
 
 With expect() you can either check with a simple parameter ...
 ```cpp
-ltest.addTest("paramtest with generic lambda", [](int i){
+ltest().addTest("paramtest with generic lambda", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
     return numbers[i];
 },[](auto test){
@@ -137,7 +137,7 @@ ltest.addTest("paramtest with generic lambda", [](int i){
 ```
 ... or with a validating lambda. 
 ```cpp
-ltest.addTest("paramtest with validating expect", [](int i){
+ltest().addTest("paramtest with validating expect", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
     return numbers[i];
 },[](auto test){
@@ -149,7 +149,7 @@ ltest.addTest("paramtest with validating expect", [](int i){
 ```
 The validation lambda should either return bool or void. The void lambda will ever be evaluated as if it returns true. But you can also use asserts in validation lambdas. 
 ```cpp
-ltest.addTest("validate with void return and assertion", [](int i){
+ltest().addTest("validate with void return and assertion", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
     return numbers[i];
 },[](auto test){
@@ -161,7 +161,7 @@ ltest.addTest("validate with void return and assertion", [](int i){
 ```
 Of course you can use the asserts also in the test-function...
 ```cpp
-ltest.addTest("void parametertest with assert", [](int i){
+ltest().addTest("void parametertest with assert", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
     LTAssert::True(numbers[i]%2 != 0);
 },[](auto test){
@@ -173,7 +173,7 @@ ltest.addTest("void parametertest with assert", [](int i){
 ```
 and in the parameter-function. In the following example we check, that the test-function should fail with the parameter 1.
 ```cpp
-ltest.addTest("expect assert", [](int i){
+ltest().addTest("expect assert", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
     LTAssert::True(numbers[i]%2 != 0, "aa");
 },[](auto test){
@@ -196,7 +196,7 @@ auto ints = manageFixture<vector<int>>()
             .before([](vector<int>& intVector){intVector = {1,2,3,4,5,6};});
 
 TestSuite suite = {
-    ltest.addTest("manageFixture 1", [](int index){
+    ltest().addTest("manageFixture 1", [](int index){
         return ints().at(index);
     }, [](auto test){
         test.with(0).expect(1);
@@ -211,7 +211,7 @@ TestSuite suite = {
         test.with(2).expect(7);
     }),
 
-    ltest.addTest("manageFixture 2", [](int index){
+    ltest().addTest("manageFixture 2", [](int index){
         return ints().at(index);
     }, [](auto test){
         test.with(0).expect(1);
@@ -261,39 +261,39 @@ Sometimes you don't want to run a test, maybe it would need to much time or the 
 
 ```cpp
 TestSuite suite = {
-    ltest.ignoreNext(),
-    ltest.addTest("ignored1", [](){}),
+    ltest().ignoreNext(),
+    ltest().addTest("ignored1", [](){}),
 
-    ltest.ignoreNext(2),
-    ltest.addTest("ignored2", [](){}),
-    ltest.addTest("ignored3", [](){}),
+    ltest().ignoreNext(2),
+    ltest().addTest("ignored2", [](){}),
+    ltest().addTest("ignored3", [](){}),
 
-    ltest.addTest("will be executed", [](){})
+    ltest().addTest("will be executed", [](){})
 };
 ```   
-The second way is to explicitly say by name which test or set of tests should be ignored. You can ignore a single test, a list of tests or a complete suite. Actually the list of test names is also a TestSuite (or better the TestSuite is a list of strings) but more about that in the TestSuite chapter. The technical detail which is for you important is that ignore() and ignoreNext() have to return a string. This string is for all ignores the same. You mustn use this string for any testname. You can get the string with ltest.getIgnoreLabel(). In the current implementation the string is `"___LTEST::IGNORE___"`
+The second way is to explicitly say by name which test or set of tests should be ignored. You can ignore a single test, a list of tests or a complete suite. Actually the list of test names is also a TestSuite (or better the TestSuite is a list of strings) but more about that in the TestSuite chapter. The technical detail which is for you important is that ignore() and ignoreNext() have to return a string. This string is for all ignores the same. You mustn use this string for any testname. You can get the string with ltest().getIgnoreLabel(). In the current implementation the string is `"___LTEST::IGNORE___"`
 
 ```cpp
 TestSuite suite1 = {
-    ltest.addTest("test1", [](){}),
-    ltest.addTest("test2", [](){})
+    ltest().addTest("test1", [](){}),
+    ltest().addTest("test2", [](){})
 };
 
 TestSuite suite2 = {
-    ltest.addTest("test3", [](){}),
-    ltest.addTest("test4", [](){})
+    ltest().addTest("test3", [](){}),
+    ltest().addTest("test4", [](){})
 };
 
 TestSuite suite3 = {
-    ltest.addTest("test5", [](){}),
-    ltest.addTest("test6", [](){})
+    ltest().addTest("test5", [](){}),
+    ltest().addTest("test6", [](){})
 };
 
 int main(){
-    ltest.ignore("test1");
-    ltest.ignore({"test2", "test3"});
-    ltest.ignore(suite3);
-    ltest.run();
+    ltest().ignore("test1");
+    ltest().ignore({"test2", "test3"});
+    ltest().ignore(suite3);
+    ltest().run();
 }
 ```   
 
@@ -301,15 +301,15 @@ int main(){
 It may happen that you make a mistake by the using of LTest. For example if you use a testname more than once. If that happens we throw a exception of the type LTestMisuse. This class inherits from logic_error. LTestMisuse is the only exception which could okkur within a test and wouldn't be catched by the framework.
 
 ## TestSuite
-Like said before TestSuites are actually lists of strings or more specific a test suite is a list of test names. Their entries could be given by the result (and first parameter) of ltest.addTest(). The test-suite isn't needed to find executable tests. Our tests could be declared without a testsuite.
+Like said before TestSuites are actually lists of strings or more specific a test suite is a list of test names. Their entries could be given by the result (and first parameter) of ltest().addTest(). The test-suite isn't needed to find executable tests. Our tests could be declared without a testsuite.
 
 ```cpp
-auto test1 = ltest.addTest("test name 1", [](){});
-string test2 = ltest.addTest("test name 2", [](){});
+auto test1 = ltest().addTest("test name 1", [](){});
+string test2 = ltest().addTest("test name 2", [](){});
 
 int main(){
-    ltest.addTest("test name 3", [](){});
-    ltest.run();
+    ltest().addTest("test name 3", [](){});
+    ltest().run();
     return 0;
 }
 ``` 
@@ -325,16 +325,16 @@ These suites could be used to ignore or run a group of tests. A test dosnt know 
 TestSuite suite = {"test1", "test2", "test3"};
 
 int main(){
-    ltest.ignore(suite);
-    ltest.ignore({"test1", "test2"});
-    ltest.run(suite);
-    ltest.run({"test1", "test2"});
+    ltest().ignore(suite);
+    ltest().ignore({"test1", "test2"});
+    ltest().run(suite);
+    ltest().run({"test1", "test2"});
     return 0;
 }
 ```
 
 ## Run Test
-To execute your tests you simply have to call ltest.run() or ltest.runTests(). The difference between these two functions is that run() also generates the output and clears the result set, while runTests() only executes the test-cases and collects the results. So you could call runTests() in a loop and print the output later. Both functions returns a instance of TestResultSet (more about this in chapter ResultObject). Like said in previous chapters, you can use these functions for all tests, one specific test or a set of tests. when you run more than one test (test-suite) you can also add force() which says that LTest should force the execution of the tests, which means that ignored tests should also be executed. Optional you can define the stream and the format for the result output in ltest.run(). More about the printing and output in the chapter Result printing. The following code shows the current interface for run() and runTests().
+To execute your tests you simply have to call ltest().run() or ltest().runTests(). The difference between these two functions is that run() also generates the output and clears the result set, while runTests() only executes the test-cases and collects the results. So you could call runTests() in a loop and print the output later. Both functions returns a instance of TestResultSet (more about this in chapter ResultObject). Like said in previous chapters, you can use these functions for all tests, one specific test or a set of tests. when you run more than one test (test-suite) you can also add force() which says that LTest should force the execution of the tests, which means that ignored tests should also be executed. Optional you can define the stream and the format for the result output in ltest().run(). More about the printing and output in the chapter Result printing. The following code shows the current interface for run() and runTests().
 
 ```cpp
 TestResultSet run();
@@ -357,26 +357,26 @@ LTest threads(unsigned int i);
 
 With each option function, you get a new LTest instance with the added option. You can not and should not assign this instance to a variable. The global ltest instance will not be changed so that the options are only setted for the current statement. For example:
 ```cpp
-ltest.threads(4).run(); //parallel with 4 threads
-ltest.run(); //seriell
+ltest().threads(4).run(); //parallel with 4 threads
+ltest().run(); //seriell
 
 //run test1 and test2 even if ignored
-ltest.force().run({"test1", "test2"}); 
+ltest().force().run({"test1", "test2"}); 
 
 //run test1 and test2 in 2 threads, even if they are ignored
-ltest.force().threads(2).run({"test1", "test2"}); 
+ltest().force().threads(2).run({"test1", "test2"}); 
 
 //prints as XML to default outputstream (cout)
-ltest.format(Format::Xml).run();
+ltest().format(Format::Xml).run();
 
 //prints as default format (Text) to file
 std::ofstream txtfile("file.txt");
-ltest.outstream(txtfile).run();
+ltest().outstream(txtfile).run();
 xmlfile.close();
 
 //prints as xml to file
 std::ofstream xmlfile("file.xml");
-ltest.outstream(xmlfile).format(Format::Xml).run();
+ltest().outstream(xmlfile).format(Format::Xml).run();
 xmlfile.close();
 ```
 
@@ -410,7 +410,7 @@ Each conversion will automatically filter the original list, so that the result 
  * have a look at OutputFormat/OutputFormat.h, OutputFormatBase<ResultSetType> or the example XmlOutput.h.
  */
 int main() {
-    TestResultSet result = ltest.run(); // lets run all our added tests and retrieve the TestResultSet (= Basically a list of TestResult objects)
+    TestResultSet result = ltest().run(); // lets run all our added tests and retrieve the TestResultSet (= Basically a list of TestResult objects)
 
     // how to filter on test state
     // you can use this type wrapping syntax to filter on Ok/Failed/Aborted/Ingnored tests (see TestResult with it's subtypes for details)
@@ -439,7 +439,7 @@ You can access the elements of ResultSet in the same way as you can access eleme
 ### TestResult
 Like said before, you can access the test-results by iterating over a ResultSet.
 ```cpp
-auto resultset = ltest.run();
+auto resultset = ltest().run();
 for(auto ptr : resultset.getAborts()){
     string name = ptr->get_testname();
 }
@@ -459,7 +459,7 @@ Each result provides the following functions:
 | ------------------ |-----------------------| -------------|
 | get_state          | ```TestState```             | returns the state of of the test. Could be one of TestState::OK, TestState::FAILED, TestState::ABORTED, TestState::IGNORED |
 | get_time_taken     | ```double```                | returns a double value, representing the test execution time in seconds |
-| get_output_mapping | ```map<ostream*, string>``` | returns a map of outputs captured by ltest.setStreamCaptureMode(). more about that in the chapter Muting Streams    |
+| get_output_mapping | ```map<ostream*, string>``` | returns a map of outputs captured by ltest().setStreamCaptureMode(). more about that in the chapter Muting Streams    |
 | get_system_out     | ```std::string```           | returns the value of get_output_mapping() for &cout, or if the map hasn't a &cout as key it returns a empty string    |
 | get_system_err     | ```std::string```           | returns the value of get_output_mapping() for &cerr, or if the map hasn't a &cerr as key it returns a empty string    |
 | get_testname       | ```std::string```           | returns the name of the test   |
@@ -476,18 +476,18 @@ Currently we provide two formats for your test result output. First a text table
 |Format::Xml       |XmlOutput        | prints a xml readable for eclipse and jenkins |
 
 The output itself can created in two ways. 
-By using the ltest.run() method to execute your tests. this method will by default print your test-results as with Format::Text to cout. But you can change this default behavior by adding options.
+By using the ltest().run() method to execute your tests. this method will by default print your test-results as with Format::Text to cout. But you can change this default behavior by adding options.
 
 ```cpp
 ofstream outStream("location/file.xml");
-ltest.outstream(outStream).format(Format::Xml).run();
+ltest().outstream(outStream).format(Format::Xml).run();
 outStream.close();
 ```
 
 A other way to print your results is by calling the out() function an a ResultSet. Out will return a string which can be printed to any stream.
 ```cpp
 ofstream outStream("location/file.txt");
-TestResultSet result = ltest.run();
+TestResultSet result = ltest().run();
 outStream << result.out(Format::Text);
 outStream.close();
 
@@ -499,11 +499,11 @@ cout << result.out();
 
 Finally, when writing test code, sometimes you may use simple output statements <code>(cout, cerr, clog)</code> to get a first impression of your code's output or as a simple debug technique.
 We anticipated that, knowing that sometimes you need capabilities to restrict or even mute the emitted std streams. We also needed to be able to intercept this output and maybe provide it for programmatic access or in different test output forms (e.g. xml). 
-So we created the method <code>ltest.setStreamCaptureMode(stream, mode)</code> which lets you decide on which streams should be muted and which not. For instance, if you only want to see the <code>std::cout</code> output from failed tests but all output to <code>std::cerr</code> and nothing from <code>std::clog</code>, you can add the following statements before running your tests:
+So we created the method <code>ltest().setStreamCaptureMode(stream, mode)</code> which lets you decide on which streams should be muted and which not. For instance, if you only want to see the <code>std::cout</code> output from failed tests but all output to <code>std::cerr</code> and nothing from <code>std::clog</code>, you can add the following statements before running your tests:
 ```cpp
-ltest.setStreamCaptureMode(cout, CaptureMode::FAIL);
-ltest.setStreamCaptureMode(cerr, CaptureMode::EVERYTHING);
-ltest.setStreamCaptureMode(clog, CaptureMode::NONE);
+ltest().setStreamCaptureMode(cout, CaptureMode::FAIL);
+ltest().setStreamCaptureMode(cerr, CaptureMode::EVERYTHING);
+ltest().setStreamCaptureMode(clog, CaptureMode::NONE);
 ```
 As a default, the following mute streams properties are used:
 
