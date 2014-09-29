@@ -365,6 +365,19 @@ ltest.force().run({"test1", "test2"});
 
 //run test1 and test2 in 2 threads, even if they are ignored
 ltest.force().threads(2).run({"test1", "test2"}); 
+
+//prints as XML to default outputstream (cout)
+ltest.format(Format::Xml).run();
+
+//prints as default format (Text) to file
+std::ofstream txtfile("file.txt");
+ltest.outstream(txtfile).run();
+xmlfile.close();
+
+//prints as xml to file
+std::ofstream xmlfile("file.xml");
+ltest.outstream(xmlfile).format(Format::Xml).run();
+xmlfile.close();
 ```
 
 ## Test Output
