@@ -380,6 +380,10 @@ ltest.outstream(xmlfile).format(Format::Xml).run();
 xmlfile.close();
 ```
 
+### Parallel Execution
+You have seen, that you can set a option _threads(unsigned int)_ . With this option you can specify weither or not the tests should be executed parallel. With the parameter you have to say how many threads should be used. If the threads option is seted, the setted **StreamCapturing (setStreamCaptureMode) will be deactivated**.
+If your tests use managedFixtures you have not to worry. The ManagedFixture will also manage the mutex.lock() for you.
+
 ## Test Output
 ### TestResultSet
 If you call run(), runTests() or getResultSet() you get the current TestResultSet (the result set of LTest can be reseted by calling clearResultSet()). TestResultSet is a other name for ```ResultSet<TestResult>```. The ResultSet template inherits from ```std::list<shared_ptr<ResultType>>``` and can be instantiated for the ResultTypes which are:
@@ -520,4 +524,6 @@ Since version 2 of LTest, captured streams will be printed to the same stream to
 |CaptureMode::NONE       | stream input will neither be printed to their original destination nor to the run() output |
 |CaptureMode::DIRECTOUT  | stream input will be printed to their original destination |
 
-Note: the printing to the run() output stream is actually a task of the output format so we provide only captured information for the Format class. So the Format class cann only print informations if we have captured these with CaptureMode::EVERYTHING or CaptureMode::FAIL
+Note: the printing to the run() output stream is actually a task of the output format so we provide only captured information for the Format class. So the Format class cann only print informations if we have captured these with CaptureMode::EVERYTHING or CaptureMode::FAIL.
+
+Note: in parallel execution the capturing is deactivated.
