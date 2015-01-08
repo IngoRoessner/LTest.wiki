@@ -527,3 +527,5 @@ Since version 2 of LTest, captured streams will be printed to the same stream to
 Note: the printing to the run() output stream is actually a task of the output format so we provide only captured information for the Format class. So the Format class cann only print informations if we have captured these with CaptureMode::EVERYTHING or CaptureMode::FAIL.
 
 Note: in parallel execution the capturing is deactivated.
+
+###Private Member Access
