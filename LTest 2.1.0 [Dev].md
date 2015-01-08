@@ -141,10 +141,10 @@ ltest().addTest("paramtest with validating expect", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
     return numbers[i];
 },[](auto test){
-    test.with(0).expect([](int i){return i%2 != 0;});
-    test.with(2).expect([](int i){return i%2 != 0;});
-    test.with(4).expect([](int i){return i%2 != 0;});
-    test.with(6).expect([](int i){return i%2 != 0;});
+    test.with(0).validate([](int i){return i%2 != 0;});
+    test.with(2).validate([](int i){return i%2 != 0;});
+    test.with(4).validate([](int i){return i%2 != 0;});
+    test.with(6).validate([](int i){return i%2 != 0;});
 });
 ```
 The validation lambda should either return bool or void. The void lambda will ever be evaluated as if it returns true. But you can also use asserts in validation lambdas. 
@@ -153,10 +153,10 @@ ltest().addTest("validate with void return and assertion", [](int i){
     int numbers[] = {1,2,3,4,5,6,7,8,9,0};
     return numbers[i];
 },[](auto test){
-    test.with(0).expect([](int i){LTAssert::True(i%2 != 0);});
-    test.with(2).expect([](int i){LTAssert::True(i%2 != 0);});
-    test.with(4).expect([](int i){LTAssert::True(i%2 != 0);});
-    test.with(6).expect([](int i){LTAssert::True(i%2 != 0);});
+    test.with(0).validate([](int i){LTAssert::True(i%2 != 0);});
+    test.with(2).validate([](int i){LTAssert::True(i%2 != 0);});
+    test.with(4).validate([](int i){LTAssert::True(i%2 != 0);});
+    test.with(6).validate([](int i){LTAssert::True(i%2 != 0);});
 });
 ```
 Of course you can use the asserts also in the test-function...
